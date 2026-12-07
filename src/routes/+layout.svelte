@@ -368,7 +368,7 @@
 </button>
 
 {#if authData.isLoggedIn()}
-	<div id="main-inner" style="padding-bottom: var(--player-height, 0)">
+	<div id="main-inner" style="padding-bottom: calc(var(--player-height, 0) * 1.5 + var(--dock-height, 0))">
 		{#key page.route.id}
 			<!-- TODO: luckily the timings are fast, but this doesn't work very well on large numbers -->
 			<div

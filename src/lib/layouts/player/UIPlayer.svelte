@@ -9,7 +9,7 @@
 	} from "$lib/audio-player.svelte";
 	import { cconsole } from "$lib/logger.svelte";
 	import { GGCAudio } from "@gabigroup/capacitor-audio-player";
-	import { onMount } from "svelte";
+	import { onMount, tick } from "svelte";
 
 	import { gsap } from "gsap";
 	import { Draggable } from "gsap/Draggable";
@@ -37,6 +37,14 @@
 		GGCAudio.addListener("playbackStateChange", (status) => {
 			updateTrackData(status);
 		});
+
+		(async () => {
+			await tick();
+			document.body.style.setProperty(
+				"--player-height",
+				`${uielement.offsetHeight}px`,
+			);
+		})();
 	});
 
 	function updateTrackData(newData: any) {

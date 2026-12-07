@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { authData } from "$lib/auth.svelte";
 	import { page } from "$app/state";
+    import { onMount, tick } from "svelte";
 
 	let {
 		navigationDock = $bindable(null),
@@ -11,6 +12,16 @@
 	function getAriaCurrentPage(path: typeof page.route.id) {
 		return page.route.id === path ? "page" : undefined;
 	}
+	
+	onMount(() => {
+		(async () => {
+			await tick();
+			document.body.style.setProperty(
+				"--dock-height",
+				`${navigationDock!.offsetHeight}px`,
+			);
+		})();
+	});
 </script>
 
 <nav
