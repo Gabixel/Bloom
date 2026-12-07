@@ -227,8 +227,8 @@
 							(navigationDock?.clientHeight ?? 0),
 						scale: 1,
 
-						// ease: "sine.inOut",
-						ease: "power1.inOut",
+						ease: "power2.out",
+						// ease: "sine.out",
 						duration: wholeDuration,
 					},
 				)
@@ -241,7 +241,8 @@
 					{
 						autoAlpha: 1,
 						duration: wholeDuration / 1.25,
-						ease: "power1.inOut",
+						ease: "power2.out",
+						// ease: "sine.out",
 					},
 					"<+=" +
 						getCenterOffsetRelativeToTimelineElement(
