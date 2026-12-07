@@ -212,25 +212,27 @@
 						});
 					},
 				})
-				// dock movement
+				// audio player movement (Y scroll)
 				.fromTo(
 					uielement,
 					{
 						yPercent: 0,
 						y: 0,
+						scale: 0.9
 					},
 					{
 						y: () =>
 							-window.innerHeight +
 							minipanel.clientHeight +
 							(navigationDock?.clientHeight ?? 0),
+						scale: 1,
 
 						// ease: "sine.inOut",
 						ease: "power1.inOut",
 						duration: wholeDuration,
 					},
 				)
-				// fullscreen panel fade-in
+				// fullscreen panel fade-in (during Y scroll)
 				.fromTo(
 					fullpanel,
 					{
@@ -481,6 +483,9 @@
 <style>
 	#ui-player-fixed {
 		position: fixed;
+
+		/* x and y */
+		transform-origin: 50% var(--player-height, 0);
 
 		z-index: 800;
 
