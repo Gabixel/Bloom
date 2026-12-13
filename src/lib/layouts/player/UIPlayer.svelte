@@ -78,7 +78,7 @@
 	let isFullpanelScrolled = $state(false);
 	let uiproxy = $state(null!) as HTMLDivElement;
 
-	let isOpen = $state(false);
+	let isPlayerOpen = $state(false);
 
 	const clamp = gsap.utils.clamp(0, 1);
 
@@ -113,7 +113,7 @@
 		const target = open ? 1 : 0; // 1 = going to open, 0 = going to close
 		// const distance = Math.abs(target - slideAnimationTimeline!.progress());
 
-		isOpen = open;
+		isPlayerOpen = open;
 
 		gsap.set(fullpanel, { visibility: "visible" });
 
@@ -202,14 +202,22 @@
 						let progress: number =
 							slideAnimationTimeline!.progress();
 
-						document.body.classList.toggle(
-							"ui-player-closed",
-							progress === 0,
-						);
+						const isPlayerclosed =
+							slideAnimationTimeline!.progress() === 0;
 
-						gsap.set(document.documentElement, {
-							"--ui-player-progress": progress,
-						});
+						// edit DOM only when state changes
+						if (isPlayerclosed !== !isPlayerOpen) {
+							document.body.classList.toggle(
+								"ui-player-closed",
+								closed,
+							);
+
+							isPlayerOpen = !isPlayerclosed;
+						}
+
+						// gsap.set(document.documentElement, {
+						// 	"--ui-player-progress": progress,
+						// });
 					},
 				})
 				// audio player movement (Y scroll)
@@ -218,7 +226,7 @@
 					{
 						yPercent: 0,
 						y: 0,
-						scale: 0.9
+						scale: 0.9,
 					},
 					{
 						y: () =>
@@ -249,6 +257,19 @@
 							wholeDuration,
 							wholeDuration / 1.25,
 						),
+				)
+				// slide out of view the navigation dock
+				.fromTo(
+					navigationDock,
+					{
+						yPercent: 0,
+					},
+					{
+						yPercent: 100,
+						duration: wholeDuration,
+						ease: "power2.out",
+					},
+					0,
 				);
 
 			gsap.set(fullpanel, { visibility: "hidden" });
@@ -342,7 +363,7 @@
 				},
 
 				onClick(e) {
-					if (isOpen) {
+					if (isPlayerOpen) {
 						return;
 					}
 
@@ -364,7 +385,7 @@
 			settleAnimation?.kill();
 			dragger?.kill();
 			gsapCtx.revert();
-			isOpen = false;
+			isPlayerOpen = false;
 			moved = false;
 			clickableInteractedOnPress = false;
 		};
@@ -409,7 +430,7 @@
 	role="complementary"
 	tabindex="-1"
 	bind:this={uielement}
-	class={[isOpen && "is-open"]}
+	class={[isPlayerOpen && "is-open"]}
 	style:--dock-height={dockNavigationHeight}
 >
 	<aside>

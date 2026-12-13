@@ -121,9 +121,9 @@
 		justify-content: stretch;
 	}
 
-	:global(body:not(.ui-player-closed)) #app-navigation {
+	/*:global(body:not(.ui-player-closed)) #app-navigation {
 		transform: translateY(calc(100% * var(--ui-player-progress)));
-	}
+	}*/
 
 	#app-navigation > .item-flex {
 		display: flex;

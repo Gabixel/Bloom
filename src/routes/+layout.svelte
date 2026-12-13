@@ -380,10 +380,10 @@
 		{/key}
 	</div>
 
-	<UIPlayer audioPlayer={null} {navigationDock}></UIPlayer>
 	{#if credentialsMounted}
 		<NavigationDock bind:navigationDock></NavigationDock>
 	{/if}
+	<UIPlayer audioPlayer={null} {navigationDock}></UIPlayer>
 {:else if credentialsMounted}
 	<LoginLayout></LoginLayout>
 {:else}
